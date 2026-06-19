@@ -1,0 +1,172 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itops-ai-agent"
+version = "1.0.0"
+description = "Production-ready autonomous Agentic AI system for IT operations and administration"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "ITOps AI Team", email = "team@itops-ai.dev"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.11"
+dependencies = [
+    # Web Framework
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-multipart>=0.0.6",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "httpx>=0.26.0",
+    "websockets>=12.0",
+    "sse-starlette>=2.0.0",
+
+    # LLM Providers
+    "openai>=1.10.0",
+    "anthropic>=0.18.0",
+    "google-generativeai>=0.3.0",
+    "azure-openai>=1.0.0",
+    "transformers>=4.36.0",
+    "torch>=2.1.0",
+    "tokenizers>=0.15.0",
+
+    # Data & Validation
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "sqlalchemy[asyncio]>=2.0.25",
+    "asyncpg>=0.29.0",
+    "alembic>=1.13.0",
+    "redis>=5.0.0",
+    "celery>=5.3.0",
+    "msgpack>=1.0.7",
+
+    # Observability
+    "structlog>=24.1.0",
+    "prometheus-client>=0.19.0",
+    "opentelemetry-api>=1.22.0",
+    "opentelemetry-sdk>=1.22.0",
+    "opentelemetry-instrumentation-fastapi>=0.43b0",
+    "opentelemetry-exporter-otlp>=1.22.0",
+
+    # Security
+    "cryptography>=42.0.0",
+    "pyjwt>=2.8.0",
+    "bcrypt>=4.1.0",
+
+    # IT Operations
+    "paramiko>=3.4.0",
+    "psutil>=5.9.0",
+    "fabric>=3.2.0",
+    "boto3>=1.34.0",
+    "google-cloud-compute>=1.15.0",
+    "azure-identity>=1.15.0",
+    "azure-mgmt-compute>=30.5.0",
+    "docker>=7.0.0",
+    "kubernetes>=28.1.0",
+    "requests>=2.31.0",
+
+    # Scheduling & Workflow
+    "APScheduler>=3.10.0",
+    "tenacity>=8.2.0",
+    "circuitbreaker>=1.4.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.1",
+    "jinja2>=3.1.3",
+    "orjson>=3.9.0",
+    "ujson>=5.9.0",
+    "rich>=13.7.0",
+    "typer>=0.9.0",
+    "watchdog>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-xdist>=3.5.0",
+    "pytest-mock>=3.12.0",
+    "httpx>=0.26.0",
+    "respx>=0.20.0",
+    "factory-boy>=3.3.0",
+    "faker>=22.0.0",
+    "mypy>=1.8.0",
+    "ruff>=0.1.0",
+    "black>=23.12.0",
+    "pre-commit>=3.6.0",
+    "bandit>=1.7.0",
+    "safety>=3.0.0",
+]
+
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+]
+
+[project.scripts]
+itops-agent = "src.main:main"
+itops-cli = "src.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "ASYNC"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+strict_optional = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/migrations/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]
